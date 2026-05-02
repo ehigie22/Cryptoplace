@@ -115,11 +115,11 @@ const Home = () => {
         <div className="md:hidden flex flex-col gap-4">
 
           {displayCoin.slice(0, 10).map((item, index) => (
-            <div
+            <Link
+              to={`/coin/${item.id}`}
               key={index}
-              className="bg-gradient-to-br from-emerald-700 via-teal-700 to-cyan-800 p-4 rounded-xl"
+              className="bg-gradient-to-br from-emerald-700 via-teal-700 to-cyan-800 p-4 rounded-xl block"
             >
-
               <div className="flex items-center gap-3 mb-2">
                 <img className="w-8" src={item.image} alt="" />
                 <p className="font-semibold">{item.name}</p>
@@ -146,7 +146,7 @@ const Home = () => {
                 <span>{currency.symbol} {item.market_cap.toLocaleString()}</span>
               </div>
 
-            </div>
+            </Link>
           ))}
 
         </div>
